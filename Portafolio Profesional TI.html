@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio profesional de Sergio Alexander Valderrabano Uribe - Licenciado en Tecnologías de Información | Especialista en Soporte Técnico N1/N2 & Control de Activos TI en Apodaca y Monterrey, N.L.">
+    <title>Sergio Valderrabano | Soporte Técnico N1/N2 & Infraestructura TI</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#152033',
+                            950: '#090e1a',
+                        },
+                        tech: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos personalizados solo para impresión y detalles sutiles de cuadrícula técnica -->
+    <style>
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(6, 182, 212, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(34, 211, 238, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            section {
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-tech-500 selection:text-white">
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="flex items-center gap-3 bg-slate-900 dark:bg-slate-800 text-white border border-tech-500/40 px-4 py-3 rounded-xl shadow-2xl">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-tech-500/20 text-tech-400">
+                <i class="fa-solid fa-check"></i>
+            </span>
+            <div>
+                <p id="toast-title" class="text-sm font-semibold">Copiado al portapapeles</p>
+                <p id="toast-message" class="text-xs text-slate-300">sergioalexvu04@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de Navegación Fija -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Identificador TI -->
+                <a href="#inicio" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-tech-600 to-blue-700 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md group-hover:scale-105 transition-transform">
+                        SV
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-none">Sergio Valderrabano</span>
+                        <span class="font-mono text-[11px] text-tech-600 dark:text-tech-400 mt-0.5">IT Support &amp; Infrastructure</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+                    <a href="#perfil" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-tech-600 dark:hover:text-tech-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Perfil</a>
+                    <a href="#experiencia" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-tech-600 dark:hover:text-tech-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Experiencia</a>
+                    <a href="#habilidades" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-tech-600 dark:hover:text-tech-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Stack TI</a>
+                    <a href="#certificaciones" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-tech-600 dark:hover:text-tech-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Certificaciones</a>
+                    <a href="#contacto" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-tech-600 dark:hover:text-tech-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Controles Rápidos -->
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" title="Imprimir o guardar resumen en PDF" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-tech-500 dark:hover:border-tech-500 transition-colors">
+                        <i class="fa-solid fa-print text-tech-600 dark:text-tech-400"></i>
+                        <span>Vista Resumen</span>
+                    </button>
+
+                    <!-- Toggle Modo Oscuro / Claro -->
+                    <button id="theme-toggle" aria-label="Cambiar tema claro/oscuro" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-tech-500 transition-colors">
+                        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-4 space-y-1">
+            <a href="#perfil" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Perfil Profesional</a>
+            <a href="#experiencia" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Experiencia</a>
+            <a href="#habilidades" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Habilidades &amp; Herramientas TI</a>
+            <a href="#certificaciones" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Certificaciones y Diplomados</a>
+            <a href="#contacto" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Contacto Directo</a>
+        </div>
+    </header>
+
+    <!-- Sección Hero / Presentación Principal -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 text-white pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-800">
+        <div class="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Badge de Disponibilidad -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                </span>
+                <span>Disponible para roles de Soporte TI / Infraestructura en Monterrey y área metropolitana</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Columna Izquierda: Nombre, Título y Acciones -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div>
+                        <p class="font-mono text-xs sm:text-sm uppercase tracking-wider text-tech-400 font-semibold mb-2">
+                            <i class="fa-solid fa-terminal mr-1.5"></i>Portafolio Profesional TI
+                        </p>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                            Sergio Alexander <span class="text-white">Valderrabano Uribe</span>
+                        </h1>
+                        <h2 class="mt-4 text-lg sm:text-2xl font-semibold text-slate-200 leading-snug">
+                            Licenciado en Tecnologías de Información | Especialista en Soporte Técnico N1/N2 &amp; Control de Activos TI
+                        </h2>
+                    </div>
+
+                    <!-- Metadatos Rápidos -->
+                    <div class="flex flex-wrap items-center gap-y-2 gap-x-5 text-sm text-slate-300">
+                        <span class="inline-flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-tech-400"></i>
+                            Apodaca, Nuevo León, México
+                        </span>
+                        <span class="inline-flex items-center gap-2">
+                            <i class="fa-solid fa-language text-tech-400"></i>
+                            Español (Nativo) · Inglés (Básico - Intermedio)
+                        </span>
+                        <span class="inline-flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-tech-400"></i>
+                            UANL – FACPYA (2019 – 2024)
+                        </span>
+                    </div>
+
+                    <!-- Botones de Acción Rápida -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+                        <button onclick="copyToClipboard('sergioalexvu04@gmail.com', 'Correo electrónico copiado')" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-tech-600 hover:bg-tech-500 text-white font-semibold text-sm shadow-lg shadow-tech-600/25 transition-all cursor-pointer">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copiar Correo</span>
+                        </button>
+
+                        <a href="https://wa.me/528124088489?text=Hola%20Sergio,%20vi%20tu%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>WhatsApp Directo</span>
+                        </a>
+
+                        <a href="#experiencia" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-700 bg-slate-800/80 hover:border-tech-400 text-white font-semibold text-sm transition-all">
+                            <span>Ver Experiencia</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta de Resumen Operativo -->
+                <div class="lg:col-span-4">
+                    <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-xl">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Indicadores Clave TI</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-tech-500/15 text-tech-400 font-mono text-xs font-semibold">N1 / N2</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+                                <p class="text-2xl font-extrabold text-tech-400 font-mono">+1,000</p>
+                                <p class="text-xs text-slate-300 mt-1">Activos TI administrados por sede</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+                                <p class="text-2xl font-extrabold text-blue-400 font-mono">100%</p>
+                                <p class="text-xs text-slate-300 mt-1">Enfoque en continuidad operativa</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+                                <p class="text-2xl font-extrabold text-indigo-400 font-mono">17+</p>
+                                <p class="text-xs text-slate-300 mt-1">Certificaciones y cursos técnicos</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/70">
+                                <p class="text-2xl font-extrabold text-emerald-400 font-mono">AD / IP</p>
+                                <p class="text-xs text-slate-300 mt-1">Dominios, Redes y Telefonía SIP</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                            <span><i class="fa-solid fa-phone mr-1.5 text-tech-400"></i>81-24-08-84-89</span>
+                            <span>81-84-53-60-34</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Perfil Profesional y Educación -->
+    <section id="perfil" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Perfil Profesional -->
+                <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-tech-500/10 text-tech-600 dark:text-tech-400 flex items-center justify-center">
+                            <i class="fa-solid fa-user-shield text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Perfil Profesional</h3>
+                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Resumen Ejecutivo</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                        Licenciado en Tecnologías de la Información con sólida experiencia en soporte técnico Nivel 1 y Nivel 2 y control de activos. Especializado en atención directa y servicio al usuario final, gestión de inventarios, atención y resolución de tickets, configuración de redes, administración de dominios y mantenimiento de equipos para garantizar la continuidad operativa.
+                    </p>
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs font-medium text-slate-700 dark:text-slate-300">
+                            <i class="fa-solid fa-headset text-tech-600 dark:text-tech-400"></i>
+                            <span>Soporte Presencial y Remoto</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs font-medium text-slate-700 dark:text-slate-300">
+                            <i class="fa-solid fa-boxes-stacked text-tech-600 dark:text-tech-400"></i>
+                            <span>Control de Inventarios TI</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs font-medium text-slate-700 dark:text-slate-300">
+                            <i class="fa-solid fa-network-wired text-tech-600 dark:text-tech-400"></i>
+                            <span>Redes, AD &amp; Telefonía IP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educación -->
+                <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                            <i class="fa-solid fa-university text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Formación Académica</h3>
+                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Educación Superior</p>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-5 border-l-2 border-tech-500 space-y-2">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-tech-500/10 text-tech-700 dark:text-tech-400 font-mono text-xs font-semibold">
+                            2019 – 2024
+                        </span>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white">
+                            Licenciatura en Tecnologías de Información
+                        </h4>
+                        <p class="text-sm font-medium text-slate-700 dark:text-slate-300">
+                            Universidad Autónoma de Nuevo León (UANL) – FACPYA
+                        </p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pt-1">
+                            <i class="fa-solid fa-location-dot"></i>
+                            San Nicolás de los Garza, Nuevo León
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm">
+                        <span class="text-slate-500 dark:text-slate-400 font-medium">Idiomas</span>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">Español: Nativo</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">Inglés: Básico - Intermedio</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Experiencia Profesional (Línea de Tiempo Estructurada) -->
+    <section id="experiencia" class="py-16 sm:py-20 bg-slate-100/60 dark:bg-slate-900/40 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <p class="font-mono text-xs uppercase tracking-wider text-tech-600 dark:text-tech-400 font-semibold mb-1.5">Trayectoria Laboral</p>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Experiencia Profesional</h3>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+                    Soporte técnico de primer y segundo nivel, administración de infraestructura y control integral de activos tecnológicos.
+                </p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-tech-500 before:via-blue-500 before:to-slate-300 dark:before:to-slate-800">
+                
+                <!-- Puesto 1: Soporte Técnico Remoto -->
+                <div class="relative flex items-start justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-950 bg-tech-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-laptop-code text-xs"></i>
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-tech-500/60 transition-colors">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold">
+                                Agosto 2024 – Actualidad
+                            </span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                                <i class="fa-solid fa-location-dot mr-1"></i>Monterrey, N.L.
+                            </span>
+                        </div>
+                        <h4 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Soporte Técnico Remoto</h4>
+                        <p class="text-sm font-semibold text-tech-600 dark:text-tech-400 mb-4">Especialista en Soporte Técnico | Profesional Independiente</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Atención y resolución de incidencias técnicas de manera remota relacionadas con hardware, software, sistemas operativos y conectividad de red.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Instalación, configuración y activación de Microsoft Office, así como instalación y actualización de software de productividad, utilidades y herramientas especializadas.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Configuración y administración de redes Wi-Fi, dispositivos periféricos y soluciones de acceso remoto.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Diagnóstico y solución de problemas técnicos para garantizar la continuidad operativa y el correcto funcionamiento de los equipos.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Eliminación de malware, detección de amenazas y aplicación de medidas básicas de seguridad informática.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Asistencia técnica personalizada, asesoría tecnológica para soluciones confiables, optimización del rendimiento y mantenimiento preventivo/correctivo.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Puesto 2: TECSA Contact Center -->
+                <div class="relative flex items-start justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-950 bg-blue-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-server text-xs"></i>
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-tech-500/60 transition-colors">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-tech-500/10 text-tech-700 dark:text-tech-400 font-mono text-xs font-semibold">
+                                Agosto 2024 – Agosto 2025
+                            </span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                                <i class="fa-solid fa-location-dot mr-1"></i>Monterrey, N.L.
+                            </span>
+                        </div>
+                        <h4 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">TECSA Contact Center</h4>
+                        <p class="text-sm font-semibold text-tech-600 dark:text-tech-400 mb-4">Soporte Técnico N1 · Control de Activos TI</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Administración integral de <strong>+1,000 activos tecnológicos</strong> (equipos, diademas, biométricos y sistemas de CCTV).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Gestión de usuarios y administración de carpetas compartidas con asignación de permisos en <strong>Active Directory</strong>; configuración y administración de dominios corporativos.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Atención, seguimiento y cierre de tickets de soporte técnico presencial y remoto (Bitrix24 / GLPI / Jira).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Altas, bajas y configuración de correo corporativo en plataformas <strong>Zimbra, cPanel y Outlook</strong> (IMAP y POP3) e importación/exportación de archivos PST.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Configuración de telefonía IP (<strong>Vicidial, PBX, protocolos SIP/IAX</strong>) y monitoreo de soluciones de seguridad (Kaspersky, Bitdefender).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Clonación y respaldo de unidades SSD utilizando <strong>EaseUS Disk Copy</strong>; mantenimiento preventivo/correctivo, movimientos y configuración de CPUs.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Manejo de cableado estructurado (ponchado RJ45), diagnóstico de fallas de red por nodos e instalación/configuración de impresoras por IP.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Puesto 3: STIC FACPYA -->
+                <div class="relative flex items-start justify-between md:justify-normal md:odd:flex-row-reverse group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-950 bg-indigo-600 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <i class="fa-solid fa-network-wired text-xs"></i>
+                    </div>
+                    <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-tech-500/60 transition-colors">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 font-mono text-xs font-semibold">
+                                Enero 2023 – Diciembre 2023
+                            </span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                                <i class="fa-solid fa-location-dot mr-1"></i>San Nicolás de los Garza, N.L.
+                            </span>
+                        </div>
+                        <h4 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">STIC FACPYA</h4>
+                        <p class="text-sm font-semibold text-tech-600 dark:text-tech-400 mb-4">Soporte Técnico</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Administración y control de inventario de <strong>más de 1,000 equipos tecnológicos</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Atención, seguimiento y resolución de incidencias técnicas en sitio orientado a la satisfacción y resolución de dudas del usuario final.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Mantenimiento, diagnóstico, movimiento y configuración de equipos de cómputo (CPU) e instalación/configuración de impresoras vía IP.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-tech-600 dark:text-tech-400 mt-1 text-xs shrink-0"></i>
+                                <span>Gestión de entradas y salidas de activos tecnológicos, manejo de almacén y cableado estructurado (ponchado RJ45).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Habilidades Técnicas y Herramientas (Con Filtros Interactivos) -->
+    <section id="habilidades" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-tech-600 dark:text-tech-400 font-semibold mb-1.5">Competencias &amp; Ecosistema</p>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Habilidades Técnicas y Herramientas</h3>
+                </div>
+
+                <!-- Botones de Filtro de Categoría -->
+                <div id="skills-filter-bar" class="flex flex-wrap gap-2 no-print">
+                    <button data-skill-filter="all" class="skill-filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-tech-600 text-white shadow-sm transition-all cursor-pointer">
+                        Todas las Categorías
+                    </button>
+                    <button data-skill-filter="redes" class="skill-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                        Sistemas y Redes
+                    </button>
+                    <button data-skill-filter="herramientas" class="skill-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                        Herramientas TI y Seguridad
+                    </button>
+                    <button data-skill-filter="telefonia" class="skill-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                        Telefonía IP
+                    </button>
+                    <button data-skill-filter="datos" class="skill-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer">
+                        Conocimientos y Datos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Categorías de Habilidades -->
+            <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Categoría 1: Sistemas y Redes -->
+                <div data-skill-category="redes" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-tech-500/10 text-tech-600 dark:text-tech-400 flex items-center justify-center">
+                            <i class="fa-solid fa-network-wired text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Sistemas y Redes</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Infraestructura, Conectividad y Dominios</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Active Directory (Usuarios/Carpetas/Permisos)</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Dominios Corporativos</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">VPN Client</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Servidor Web por IP para CCTV</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Linux</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">DHCP</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">IP Estática</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">DNS</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Comandos CMD</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Cableado Estructurado (RJ45)</span>
+                    </div>
+                </div>
+
+                <!-- Categoría 2: Herramientas TI y Seguridad -->
+                <div data-skill-category="herramientas" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Herramientas TI y Seguridad</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Ticketing, Correo, Respaldo y Antivirus</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Bitrix24</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Jira</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">GLPI</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">EaseUS Disk Copy</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Software ZKTeco</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Zimbra</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Outlook (PST / IMAP / POP3)</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">cPanel</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Kaspersky</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Bitdefender</span>
+                    </div>
+                </div>
+
+                <!-- Categoría 3: Telefonía IP -->
+                <div data-skill-category="telefonia" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-phone-volume text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Telefonía IP &amp; VoIP</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Comunicaciones Unificadas y Contact Center</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Vicidial</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">PBX</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Protocolos SIP / IAX</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Zoiper</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Eyebeam</span>
+                    </div>
+                </div>
+
+                <!-- Categoría 4: Conocimientos Generales y Datos -->
+                <div data-skill-category="datos" class="skill-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i class="fa-solid fa-chart-pie text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Conocimientos Generales y Datos</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Operación, Análisis y Gestión Administrativa</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Windows 10 / 11</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Soporte Técnico N1 / N2</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Atención al Usuario Final</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Bases de Datos</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Programación</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Power BI</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Microsoft Office (Excel Tablas Dinámicas)</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Contabilidad</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Administración</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-medium border border-slate-200/70 dark:border-slate-700/70">Mecanografía</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Certificaciones, Diplomados y Cursos (Con Buscador y Filtro) -->
+    <section id="certificaciones" class="py-16 sm:py-20 bg-slate-100/60 dark:bg-slate-900/40 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-tech-600 dark:text-tech-400 font-semibold mb-1.5">Formación Continua</p>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Certificaciones, Diplomados y Cursos</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                        Especialización técnica avalada por Google IT Support, gestión logística de almacenes y análisis en Excel.
+                    </p>
+                </div>
+
+                <!-- Buscador en Tiempo Real -->
+                <div class="relative w-full lg:w-80 no-print">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input id="cert-search" type="text" placeholder="Buscar curso o certificación..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-tech-500 transition-colors">
+                </div>
+            </div>
+
+            <!-- Pestañas de Filtro para Certificaciones -->
+            <div class="flex flex-wrap gap-2 mb-8 no-print">
+                <button data-cert-filter="all" class="cert-filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-tech-600 text-white shadow-sm transition-all cursor-pointer">
+                    Todos (17)
+                </button>
+                <button data-cert-filter="google" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-tech-500 transition-all cursor-pointer">
+                    <i class="fa-brands fa-google mr-1.5 text-tech-600 dark:text-tech-400"></i>Google IT (4)
+                </button>
+                <button data-cert-filter="logistica" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-tech-500 transition-all cursor-pointer">
+                    <i class="fa-solid fa-warehouse mr-1.5 text-blue-600 dark:text-blue-400"></i>Logística y Almacenes (5)
+                </button>
+                <button data-cert-filter="ofimatica" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-tech-500 transition-all cursor-pointer">
+                    <i class="fa-solid fa-file-excel mr-1.5 text-emerald-600 dark:text-emerald-400"></i>Excel, Nube y Otros (8)
+                </button>
+            </div>
+
+            <!-- Contenedor Renderizado Dinámicamente -->
+            <div id="cert-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Se llena vía JavaScript -->
+            </div>
+
+            <!-- Mensaje cuando no hay coincidencias -->
+            <div id="cert-empty" class="hidden text-center py-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <i class="fa-regular fa-folder-open text-3xl text-slate-400 mb-3"></i>
+                <p class="text-sm font-medium text-slate-600 dark:text-slate-400">No se encontraron certificaciones con ese criterio de búsqueda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto Directo -->
+    <section id="contacto" class="py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-950 text-white p-8 sm:p-12 border border-slate-800 shadow-2xl relative overflow-hidden">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-tech-500/20 text-tech-300 font-mono text-xs font-semibold">
+                            Contacto Profesional
+                        </span>
+                        <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+                            ¿Buscas fortalecer tu área de Soporte TI o Control de Activos?
+                        </h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                            Disponible para oportunidades presenciales, híbridas o remotas en Apodaca, Monterrey y su área metropolitana. Contáctame directamente por correo electrónico, llamada o WhatsApp.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-3">
+                        <!-- Correo -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-tech-400/50 transition-colors">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-tech-500/20 text-tech-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs text-slate-400">Correo Electrónico</p>
+                                    <a href="mailto:sergioalexvu04@gmail.com" class="text-sm font-semibold text-white hover:text-tech-300 truncate block">sergioalexvu04@gmail.com</a>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('sergioalexvu04@gmail.com', 'Correo copiado')" title="Copiar correo" class="p-2.5 rounded-xl bg-white/10 hover:bg-tech-600 text-white transition-colors shrink-0 ml-2 cursor-pointer no-print">
+                                <i class="fa-regular fa-copy text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Teléfono Principal -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-tech-400/50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">Teléfono Principal / WhatsApp</p>
+                                    <a href="tel:+528124088489" class="text-sm font-semibold text-white hover:text-emerald-300">81-24-08-84-89</a>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('81-24-08-84-89', 'Teléfono principal copiado')" title="Copiar teléfono" class="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-600 text-white transition-colors shrink-0 ml-2 cursor-pointer no-print">
+                                <i class="fa-regular fa-copy text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Teléfono Alternativo -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-tech-400/50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">Teléfono Alternativo</p>
+                                    <a href="tel:+528184536034" class="text-sm font-semibold text-white hover:text-blue-300">81-84-53-60-34</a>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('81-84-53-60-34', 'Teléfono alternativo copiado')" title="Copiar teléfono" class="p-2.5 rounded-xl bg-white/10 hover:bg-blue-600 text-white transition-colors shrink-0 ml-2 cursor-pointer no-print">
+                                <i class="fa-regular fa-copy text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Listo para GitHub Pages -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">Sergio Alexander Valderrabano Uribe</span>
+                <span>·</span>
+                <span>Apodaca, Nuevo León, México</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs">
+                    <i class="fa-brands fa-github text-slate-700 dark:text-slate-300"></i>
+                    <span>Hosted on GitHub Pages</span>
+                </span>
+                <a href="#inicio" class="inline-flex items-center gap-1 text-tech-600 dark:text-tech-400 hover:underline font-medium no-print">
+                    <span>Subir</span>
+                    <i class="fa-solid fa-arrow-up text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Interactiva en JavaScript -->
+    <script>
+        // Base de datos exacta de Certificaciones, Diplomados y Cursos
+        const certificationsData = [
+            // Google Professional Certificates
+            {
+                title: "Fundamentos de Soporte Técnico",
+                issuer: "Google Professional Certificates",
+                category: "google",
+                tag: "Google IT Support",
+                icon: "fa-brands fa-google"
+            },
+            {
+                title: "Fundamentos de Redes Informáticas",
+                issuer: "Google Professional Certificates",
+                category: "google",
+                tag: "Google IT Support",
+                icon: "fa-brands fa-google"
+            },
+            {
+                title: "Los sistemas operativos y tú: Conviértete en un usuario avanzado",
+                issuer: "Google Professional Certificates",
+                category: "google",
+                tag: "Google IT Support",
+                icon: "fa-brands fa-google"
+            },
+            {
+                title: "Administración de sistemas y servicios de infraestructura informática",
+                issuer: "Google Professional Certificates",
+                category: "google",
+                tag: "Google IT Support",
+                icon: "fa-brands fa-google"
+            },
+
+            // Diplomados y Cursos en Logística y Gestión
+            {
+                title: "Diplomado en Logística y Cadena de Suministro",
+                issuer: "Gestión Operativa & Inventarios",
+                category: "logistica",
+                tag: "Diplomado",
+                icon: "fa-solid fa-truck-fast"
+            },
+            {
+                title: "Diplomado Internacional Logística y Almacén",
+                issuer: "Control de Activos & Almacenes",
+                category: "logistica",
+                tag: "Diplomado Internacional",
+                icon: "fa-solid fa-warehouse"
+            },
+            {
+                title: "Administración y Operación de Almacenes",
+                issuer: "Gestión de Inventarios TI",
+                category: "logistica",
+                tag: "Curso Especializado",
+                icon: "fa-solid fa-boxes-stacked"
+            },
+            {
+                title: "Certificación en Gestión de la Cadena de Suministro",
+                issuer: "Operaciones y Suministro",
+                category: "logistica",
+                tag: "Certificación",
+                icon: "fa-solid fa-award"
+            },
+            {
+                title: "Fundamentos de la Gestión de Almacenes",
+                issuer: "Control de Entradas y Salidas",
+                category: "logistica",
+                tag: "Curso",
+                icon: "fa-solid fa-clipboard-check"
+            },
+
+            // Ofimática, Nube y Otros
+            {
+                title: "Excel Intermedio, Word Básico, PowerPoint Básico",
+                issuer: "Productividad Microsoft Office",
+                category: "ofimatica",
+                tag: "Ofimática",
+                icon: "fa-solid fa-file-excel"
+            },
+            {
+                title: "MasterClass: Curso de Tablas Dinámicas",
+                issuer: "Análisis de Datos en Excel",
+                category: "ofimatica",
+                tag: "Excel Avanzado",
+                icon: "fa-solid fa-table"
+            },
+            {
+                title: "Micro Taller de Excel: Tablas Dinámicas para optimizar tu tiempo",
+                issuer: "Productividad y Reportes",
+                category: "ofimatica",
+                tag: "Excel",
+                icon: "fa-solid fa-chart-simple"
+            },
+            {
+                title: "Funciones Básicas de Excel",
+                issuer: "Hojas de Cálculo",
+                category: "ofimatica",
+                tag: "Excel",
+                icon: "fa-solid fa-calculator"
+            },
+            {
+                title: "Fundamentos de la Nube",
+                issuer: "Cloud Computing",
+                category: "ofimatica",
+                tag: "Cloud",
+                icon: "fa-solid fa-cloud"
+            },
+            {
+                title: "Inglés para Developers y Programadores",
+                issuer: "Inglés Técnico TI",
+                category: "ofimatica",
+                tag: "Idiomas TI",
+                icon: "fa-solid fa-language"
+            },
+            {
+                title: "Marcas, Patentes y Propiedad Industrial",
+                issuer: "Normatividad y Propiedad Intelectual",
+                category: "ofimatica",
+                tag: "Curso",
+                icon: "fa-solid fa-scale-balanced"
+            }
+        ];
+
+        // Estado actual de filtros
+        let currentCertCategory = 'all';
+        let currentCertSearch = '';
+
+        // Renderizar tarjetas de certificaciones
+        function renderCertifications() {
+            const grid = document.getElementById('cert-grid');
+            const emptyState = document.getElementById('cert-empty');
+            if (!grid) return;
+
+            const filtered = certificationsData.filter(item => {
+                const matchesCategory = currentCertCategory === 'all' || item.category === currentCertCategory;
+                const searchLower = currentCertSearch.toLowerCase().trim();
+                const matchesSearch = !searchLower ||
+                    item.title.toLowerCase().includes(searchLower) ||
+                    item.issuer.toLowerCase().includes(searchLower) ||
+                    item.tag.toLowerCase().includes(searchLower);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(cert => {
+                let badgeColor = 'bg-tech-500/10 text-tech-700 dark:text-tech-400';
+                let iconBg = 'bg-tech-500/10 text-tech-600 dark:text-tech-400';
+
+                if (cert.category === 'logistica') {
+                    badgeColor = 'bg-blue-500/10 text-blue-700 dark:text-blue-400';
+                    iconBg = 'bg-blue-500/10 text-blue-600 dark:text-blue-400';
+                } else if (cert.category === 'ofimatica') {
+                    badgeColor = 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400';
+                    iconBg = 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400';
+                }
+
+                return `
+                    <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-tech-500/60 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="w-9 h-9 rounded-xl ${iconBg} flex items-center justify-center text-sm shrink-0">
+                                    <i class="${cert.icon}"></i>
+                                </span>
+                                <span class="px-2.5 py-1 rounded-md ${badgeColor} font-mono text-[11px] font-semibold">
+                                    ${cert.tag}
+                                </span>
+                            </div>
+                            <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
+                                ${cert.title}
+                            </h4>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                            ${cert.issuer}
+                        </p>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Función de copiado compatible con iframes y navegadores modernos
+        function copyToClipboard(text, titleText) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(titleText || 'Copiado al portapapeles', text);
+            } catch (err) {
+                showToast('Información de contacto', text);
+            }
+        }
+
+        // Mostrar notificación Toast
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+            if (!toast) return;
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Inicialización al cargar el DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Configurar Tema Oscuro / Claro
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                htmlEl.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = htmlEl.classList.toggle('dark');
+                localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+                if (isDark) {
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                } else {
+                    themeIcon.classList.replace('fa-sun', 'fa-moon');
+                }
+            });
+
+            // 2. Menú Móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 3. Filtros de Habilidades Técnicas
+            const skillBtns = document.querySelectorAll('.skill-filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            skillBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-skill-filter');
+
+                    skillBtns.forEach(b => {
+                        b.classList.remove('bg-tech-600', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                    btn.classList.add('bg-tech-600', 'text-white', 'shadow-sm');
+
+                    skillCards.forEach(card => {
+                        const category = card.getAttribute('data-skill-category');
+                        if (filter === 'all' || category === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. Filtros y Búsqueda de Certificaciones
+            const certBtns = document.querySelectorAll('.cert-filter-btn');
+            const certSearchInput = document.getElementById('cert-search');
+
+            certBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentCertCategory = btn.getAttribute('data-cert-filter');
+
+                    certBtns.forEach(b => {
+                        b.classList.remove('bg-tech-600', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'border', 'border-slate-200', 'dark:border-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                    btn.classList.add('bg-tech-600', 'text-white', 'shadow-sm');
+
+                    renderCertifications();
+                });
+            });
+
+            certSearchInput.addEventListener('input', (e) => {
+                currentCertSearch = e.target.value;
+                renderCertifications();
+            });
+
+            // Renderizado inicial de certificaciones
+            renderCertifications();
+        });
+    </script>
+</body>
+</html>
